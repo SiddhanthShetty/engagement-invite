@@ -94,7 +94,7 @@
     </div>
     <div class="card scroll">
       <table>
-        <thead><tr><th>Name</th><th>Phone</th><th>Reply</th><th class="n">Guests</th><th>Food</th><th>Message</th><th>Updated</th></tr></thead>
+        <thead><tr><th>Name</th><th>Family</th><th>Phone</th><th>Reply</th><th class="n">Guests</th><th>Food</th><th>Message</th><th>Updated</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -121,26 +121,44 @@
   }
   function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
   function fmt(t){ return new Date(t).toLocaleString('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }); }
-  function food(r){ return [DIET[r.dietary], r.dietary_notes].filter(Boolean).join(': '); }
+  function food(r){
+    if (r.veg != null) return [r.veg ? r.veg + ' veg' : '', r.nonveg ? r.nonveg + ' non-veg' : ''].filter(Boolean).join(', ');
+    return [DIET[r.dietary], r.dietary_notes].filter(Boolean).join(': ');
+  }
+  /* One list: each family's reply (from its personal link, or recorded in the wedding app), and the general
+     link's replies. A general reply matched to a family in the app is shown with that family and counted once,
+     as the family's reply. */
+  function rows(){
+    const family = (data.family_replies || []).map(r => ({ name: r.name || r.family, family: r.family, phone: r.phone, attending: r.attending, guests: r.guests,
+      veg: r.veg, nonveg: r.nonveg, message: r.message, updated_at: r.updated_at, created_at: r.updated_at, counted: true,
+      source: r.source === 'invite_link' ? 'Family link' : 'Added in the app' }));
+    const general = data.replies.map(r => ({ ...r, family: r.matched_family || '', counted: !r.matched_family,
+      source: r.matched_family ? 'General link (matched)' : 'General link' }));
+    return [...family, ...general].sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));
+  }
 
   function render(){
     const t = data.totals;
     $('sGuests').textContent = t.guests; $('sYes').textContent = t.attending; $('sNo').textContent = t.declined; $('sAll').textContent = t.replies;
-    const counts = {};
-    data.replies.filter(r => r.attending && r.dietary !== 'none').forEach(r => counts[r.dietary] = (counts[r.dietary] || 0) + r.guests);
-    const parts = Object.entries(counts).map(([k, n]) => `${DIET[k]}: ${n}`);
+    const all = rows(), counts = { veg: 0, 'non-veg': 0 };
+    all.filter(r => r.counted && r.attending).forEach(r => {
+      if (r.veg != null) { counts.veg += r.veg; counts['non-veg'] += r.nonveg || 0; }
+      else if (counts[r.dietary] != null) counts[r.dietary] += r.guests;
+    });
+    const parts = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${DIET[k]}: ${n}`);
     $('dietSummary').textContent = parts.length ? 'Food (guests): ' + parts.join(' · ') : '';
     const q = $('q').value.trim().toLowerCase();
-    const list = data.replies.filter(r => !q || r.name.toLowerCase().includes(q) || r.phone.includes(q.replace(/\D/g, '') || '~'));
+    const list = all.filter(r => !q || String(r.name).toLowerCase().includes(q) || String(r.family).toLowerCase().includes(q) || String(r.phone).includes(q.replace(/\D/g, '') || '~'));
     $('rows').innerHTML = list.length ? list.map(r => `<tr>
-      <td class="nowrap"><b>${esc(r.name)}</b></td>
-      <td class="nowrap"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></td>
+      <td class="nowrap"><b>${esc(r.name)}</b><br><span class="when">${esc(r.source)}</span></td>
+      <td class="nowrap">${esc(r.family) || '–'}</td>
+      <td class="nowrap">${r.phone ? `<a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : '–'}</td>
       <td><span class="tag ${r.attending ? 'yes' : 'no'}">${r.attending ? 'Attending' : 'Declined'}</span></td>
       <td class="n">${r.attending ? r.guests : '–'}</td>
       <td class="nowrap">${esc(food(r)) || '–'}</td>
       <td class="msg">${esc(r.message) || '–'}</td>
       <td class="when">${fmt(r.updated_at)}</td></tr>`).join('')
-      : `<tr><td colspan="7" class="empty">${data.replies.length ? 'No replies match your search.' : 'No replies yet.'}</td></tr>`;
+      : `<tr><td colspan="8" class="empty">${all.length ? 'No replies match your search.' : 'No replies yet.'}</td></tr>`;
   }
   async function refresh(){
     try { data = await load(); $('login').hidden = true; $('app').hidden = false; render(); }
@@ -157,10 +175,11 @@
   $('refresh').addEventListener('click', refresh);
   $('q').addEventListener('input', () => data && render());
   $('csv').addEventListener('click', () => {
-    const head = ['Name', 'Phone', 'Reply', 'Guests', 'Food', 'Food notes', 'Message', 'First replied', 'Last updated'];
-    const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const lines = data.replies.map(r => [r.name, r.phone, r.attending ? 'Attending' : 'Declined', r.attending ? r.guests : 0,
-      DIET[r.dietary] || '', r.dietary_notes, r.message, fmt(r.created_at), fmt(r.updated_at)].map(cell).join(','));
+    const head = ['Name', 'Family', 'From', 'Phone', 'Reply', 'Guests', 'Food', 'Message', 'First replied', 'Last updated', 'Counted'];
+    // Cells starting with = + - @ are defused so a spreadsheet never runs them as formulas.
+    const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+    const lines = rows().map(r => [r.name, r.family, r.source, r.phone, r.attending ? 'Attending' : 'Declined', r.attending ? r.guests : 0,
+      food(r), r.message, fmt(r.created_at), fmt(r.updated_at), r.counted ? 'Yes' : 'No (matched to the family)'].map(cell).join(','));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + [head.map(cell).join(','), ...lines].join('\r\n')], { type: 'text/csv' }));
     a.download = 'engagement-rsvps.csv'; document.body.appendChild(a); a.click(); a.remove();

@@ -15,10 +15,10 @@
 <meta property="og:image:alt" content="Gold wax seal with the SS monogram on a maroon background, with the words You're invited">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#efe7da">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="96x96" href="assets/icon-96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Marcellus+SC&family=Pinyon+Script&family=Great+Vibes&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,14 +34,14 @@
        min-height:100vh;overflow-x:hidden}
   body:not(.open){overflow:hidden;height:100vh}
   /* soft blurred paper around the card on wide screens */
-  .backdrop{position:fixed;inset:0;background:url(assets/paper.jpg) center/cover;filter:blur(2px) brightness(.55);transform:scale(1.05);z-index:-1}
+  .backdrop{position:fixed;inset:0;background:url(/assets/paper.jpg) center/cover;filter:blur(2px) brightness(.55);transform:scale(1.05);z-index:-1}
 
   main{width:100%;background:var(--paper)}
 
   /* ---------- the card ---------- */
   /* the card fills the screen; each corner's artwork stays pinned to its own corner */
   .card{position:relative;width:100%;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--paper)}
-  .card .paper{position:absolute;inset:0;background:url(assets/paper.jpg) center/cover;transform-origin:50% 40%}
+  .card .paper{position:absolute;inset:0;background:url(/assets/paper.jpg) center/cover;transform-origin:50% 40%}
   .card svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
   .card svg *{transform-box:fill-box}
   /* On short, wide-ish phones (iPhone SE and similar) the corner art and the text column meet:
@@ -113,13 +113,13 @@
   .door::after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(201,161,79,.75);border-radius:2px}
   .door.l{background-position:0 0}
   .door.r{background-position:100% 0}
-  .door::before{content:"";position:absolute;inset:0;background:url(assets/paper-grain.jpg) center/cover;mix-blend-mode:overlay;opacity:.9}
+  .door::before{content:"";position:absolute;inset:0;background:url(/assets/paper-grain.jpg) center/cover;mix-blend-mode:overlay;opacity:.9}
   .door.l::after{right:0;border-right:0}
   .door.r::after{left:0;border-left:0}
   .door.l{box-shadow:inset -10px 0 22px rgba(0,0,0,.35)}
   .door.r{box-shadow:inset 10px 0 22px rgba(0,0,0,.35)}
   .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;transition:opacity .5s}
-  /* all-gold wax seal with the SS monogram (assets/seal-gold.webp); the shadow follows the wax edge */
+  /* all-gold wax seal with the SS monogram (/assets/seal-gold.webp); the shadow follows the wax edge */
   .seal .ring{position:relative;display:block;width:clamp(150px,44vw,220px);aspect-ratio:1;margin:0 auto}
   .seal .ring picture,.seal .ring img{display:block;width:100%;height:100%}
   .seal .ring img{object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(3px 10px 16px rgba(0,0,0,.45));
@@ -139,7 +139,7 @@
   .seal .shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
      background:linear-gradient(112deg,transparent 38%,rgba(255,236,190,.0) 42%,rgba(255,240,205,.42) 50%,rgba(255,236,190,0) 58%,transparent 62%);
      background-size:260% 100%;background-position:130% 0;
-     -webkit-mask:url(assets/seal-gold.webp) center/contain no-repeat;mask:url(assets/seal-gold.webp) center/contain no-repeat;
+     -webkit-mask:url(/assets/seal-gold.webp) center/contain no-repeat;mask:url(/assets/seal-gold.webp) center/contain no-repeat;
      border-radius:50%;
      animation:shine 9s ease-in-out 1.45s infinite}
   .seal p{animation:textIn 1s ease .45s both}
@@ -166,7 +166,7 @@
   .sheet .shade{position:absolute;inset:0;background:rgba(28,2,7,.55);opacity:0;transition:opacity .35s}
   .sheet.show .shade{opacity:1}
   .panel{position:relative;width:min(100%,460px);max-height:92vh;max-height:92svh;overflow:auto;overscroll-behavior:contain;
-     background:#fbf7ef url(assets/paper.jpg) center/cover;border-radius:20px 20px 0 0;border-top:3px solid #b4853a;
+     background:#fbf7ef url(/assets/paper.jpg) center/cover;border-radius:20px 20px 0 0;border-top:3px solid #b4853a;
      padding:22px 22px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35);
      transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);color:#3b1f1b}
   .sheet.show .panel{transform:none}
@@ -230,6 +230,12 @@
 .music:not(.muted)::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(201,160,79,.6);animation:ring 2.4s ease-out infinite}
   @keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
   .music:focus-visible{outline:2px solid #fff8ea;outline-offset:3px}
+  /* ---------- personal links (/f/<code>) ---------- */
+  .seal .dear{margin-top:16px;font:400 clamp(26px,7vw,34px) 'Great Vibes';letter-spacing:0;text-transform:none;color:#f3dca2;animation:textIn 1s ease .35s both}
+  .seal .dear + p{margin-top:6px}
+  body.open .seal .dear{animation:textOut .4s ease forwards}
+  .preview{position:fixed;left:0;right:0;bottom:0;z-index:70;pointer-events:none;background:rgba(75,21,25,.95);color:#fff8ea;
+     text-align:center;font:600 13px 'Source Sans 3';letter-spacing:.5px;padding:6px 12px}
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .petals{display:none}
@@ -243,7 +249,8 @@
 <div class="gate" id="gate" role="button" tabindex="0" aria-label="Open the invitation. Press Enter or Space.">
   <div class="door l"></div><div class="door r"></div>
   <div class="seal">
-    <span class="ring"><picture><source srcset="assets/seal-gold.webp" type="image/webp"><img src="assets/seal-gold.png" width="640" height="640" alt="Gold wax seal with the SS monogram" decoding="async" fetchpriority="high"></picture><span class="shine" aria-hidden="true"></span></span>
+    <span class="ring"><picture><source srcset="/assets/seal-gold.webp" type="image/webp"><img src="/assets/seal-gold.png" width="640" height="640" alt="Gold wax seal with the SS monogram" decoding="async" fetchpriority="high"></picture><span class="shine" aria-hidden="true"></span></span>
+    <p class="dear" id="dear" hidden></p>
     <p>You're invited</p>
     <div class="tap" aria-hidden="true">TAP TO OPEN</div>
   </div>
@@ -255,13 +262,13 @@
     <div class="paper bg" aria-hidden="true"></div>
     <svg class="deco deco-tl" viewBox="0 0 736 1308" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
       <!-- banana leaf + bananas, top left -->
-      <g class="a in-leaf"><image class="sway-leaf loop" href="assets/banana-leaf.png" x="0" y="67" width="326" height="350"/></g>
-      <g class="a in-banana"><image class="sway-banana loop" href="assets/bananas.png" x="0" y="415" width="164" height="239"/></g>
+      <g class="a in-leaf"><image class="sway-leaf loop" href="/assets/banana-leaf.png" x="0" y="67" width="326" height="350"/></g>
+      <g class="a in-banana"><image class="sway-banana loop" href="/assets/bananas.png" x="0" y="415" width="164" height="239"/></g>
     </svg>
     <svg viewBox="0 0 736 1308" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
       <!-- hanging lamps, top right -->
-      <g class="a in-lamp1"><image class="swing1 loop" href="assets/lamp-left.png" x="480" y="0" width="100" height="229"/></g>
-      <g class="a in-lamp2"><image class="swing2 loop" href="assets/lamp-right.png" x="615" y="0" width="100" height="338"/></g>
+      <g class="a in-lamp1"><image class="swing1 loop" href="/assets/lamp-left.png" x="480" y="0" width="100" height="229"/></g>
+      <g class="a in-lamp2"><image class="swing2 loop" href="/assets/lamp-right.png" x="615" y="0" width="100" height="338"/></g>
     </svg>
     <svg class="deco deco-bl" viewBox="0 0 736 1308" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
       <!-- Ganesha lamp, bottom left -->
@@ -279,21 +286,21 @@
       </defs>
       <g class="a in-ganesha">
         <ellipse class="glow loop" cx="125" cy="960" rx="70" ry="80" fill="url(#halo)"/>
-        <image href="assets/ganesha-lamp.png" x="0" y="886" width="285" height="422"/>
+        <image href="/assets/ganesha-lamp.png" x="0" y="886" width="285" height="422"/>
       </g>
     </svg>
     <svg viewBox="0 0 736 1308" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
       <!-- bird lamp and lotus, bottom right -->
-      <g class="a in-lotus"><image class="bob loop" href="assets/lotus-pot-right.png" x="445" y="1230" width="167" height="78"/></g>
+      <g class="a in-lotus"><image class="bob loop" href="/assets/lotus-pot-right.png" x="445" y="1230" width="167" height="78"/></g>
       <g class="a in-bird">
         <ellipse class="glow loop" cx="668" cy="1080" rx="45" ry="50" fill="url(#halo)" style="animation-delay:3.4s"/>
-        <image href="assets/bird-lamp.png" x="612" y="1052" width="114" height="256"/>
+        <image href="/assets/bird-lamp.png" x="612" y="1052" width="114" height="256"/>
       </g>
     </svg>
     <svg viewBox="0 0 736 1308" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Engagement ceremony. With the blessings of our families, we warmly invite you to join us in celebrating the engagement of Sweekruti and Siddhanth, on Thursday, 10th December 2026, 11:45 AM onwards, at The Brick House, Sector 6, Kharghar, Panvel, Maharashtra 410210.">
       <g transform="translate(-13 0)">  <!-- centre the column on the card (design centre 381 → 368) -->
       <!-- SS monogram: the all-gold wax seal, at its own proportions (0.963 : 1) -->
-      <image class="a t t0" href="assets/monogram.webp" x="339.5" y="184" width="83" height="86" preserveAspectRatio="xMidYMid meet"/>
+      <image class="a t t0" href="/assets/monogram.webp" x="339.5" y="184" width="83" height="86" preserveAspectRatio="xMidYMid meet"/>
       <!-- text -->
       <g text-anchor="middle" fill="#4b1519">
         <!-- title in the reference style: swash script E, then Marcellus SC capitals -->
@@ -322,7 +329,7 @@
         </g>
 
         <!-- add to calendar: downloads an .ics event (10 Dec 2026, 11:45 AM IST, venue, maps link) -->
-        <a class="a t t10 callink" id="calLink" href="assets/sweekruti-siddhanth-engagement.ics" aria-label="Add the engagement to your calendar">
+        <a class="a t t10 callink" id="calLink" href="/assets/sweekruti-siddhanth-engagement.ics" aria-label="Add the engagement to your calendar">
           <rect x="283" y="827" width="196" height="32" rx="16" fill="transparent"/>
           <g transform="translate(288 832)" fill="none" stroke="#8a5d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="1" y="3" width="18" height="17" rx="2.5"/><path d="M1 8.5h18M6 1v4M14 1v4M10 11.5v6M7 14.5h6"/>
@@ -365,6 +372,7 @@
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
     <h2 id="rsvpTitle">RSVP</h2>
+    <p class="sub" id="rsvpFor" hidden></p>
     <p class="sub" id="rsvpBy" hidden></p>
 
     <form id="rsvpForm" novalidate>
@@ -395,6 +403,15 @@
           <label class="choice"><input type="radio" name="diet" value="non-veg">Non-veg</label>
         </div>
         <p class="err">Choose one.</p></fieldset>
+      <!-- personal links: how many of the family are veg (the rest are non-veg) -->
+      <div class="f only-yes" id="f-veg" hidden><label id="l-veg">How many of you are veg?</label>
+        <div class="stepper" role="group" aria-labelledby="l-veg" aria-describedby="vegHint">
+          <button type="button" data-veg="-1" aria-label="One fewer veg">&minus;</button>
+          <output id="r-veg" aria-live="polite">–</output>
+          <button type="button" data-veg="1" aria-label="One more veg">+</button>
+        </div>
+        <p class="hint" id="vegHint" aria-live="polite">Tap + to set the number (0 if no one is veg).</p>
+        <p class="err">Tell us how many of you are veg (0 if no one is).</p></div>
       <div class="f"><label for="r-msg">A message for the couple <span style="font-weight:400;color:#7a5d4b">(optional)</span></label>
         <textarea id="r-msg" name="msg" maxlength="500"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -416,7 +433,8 @@
   </div>
 </div>
 
-<audio id="bgm" src="assets/music.m4a" loop preload="none"></audio>
+<p class="preview" id="previewNote" role="note" hidden>Preview · replies here aren't sent</p>
+<audio id="bgm" src="/assets/music.m4a" loop preload="none"></audio>
 <button class="music" id="musicBtn" type="button" aria-label="Mute music" aria-pressed="false">
   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
@@ -526,13 +544,20 @@
   const errBox = $('formErr'), sendBtn = form.querySelector('.send');
   const guestsOut = $('r-guests'), nameIn = $('r-name');   // not form.name: that is the form's own name
   let guests = 1, MAX_GUESTS = 10, rsvpInfo = { respond_by: null, closed: false };
+  /* ---- personal links: /f/<code> is one family's invitation (the code their wedding link uses). The family's
+     reply is saved to the family in the wedding app; without a code the page works as before. ---- */
+  const CODE = ((location.pathname.match(/^\/f\/([A-Za-z0-9]{12,32})\/?$/) || [])[1])
+            || ((new URLSearchParams(location.search).get('f') || '').match(/^[A-Za-z0-9]{12,32}$/) || [])[0] || null;
+  const PREVIEW = new URLSearchParams(location.search).has('preview');    // the couple's preview: nothing is sent
+  let FAMILY = null, veg = null;
+  if (PREVIEW) $('previewNote').hidden = false;
   const store = { get(){ try { return JSON.parse(localStorage.getItem('invite-rsvp') || 'null'); } catch (e) { return null; } },
                   set(v){ try { localStorage.setItem('invite-rsvp', JSON.stringify(v)); } catch (e) {} } };
 
   // deadline and guest limit come from the database, so they can change without a redeploy
   const infoReady = rpc('engagement_rsvp_info').then(r => r.ok ? r.json() : null).then(info => {
     if (!info) return;
-    rsvpInfo = info; MAX_GUESTS = info.max_guests || 10;
+    rsvpInfo = info; if (!FAMILY) MAX_GUESTS = info.max_guests || 10;
     if (info.respond_by) {
       const d = new Date(info.respond_by + 'T12:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: EVENT.timeZone });
       $('rsvpBy').textContent = info.closed ? 'Replies closed on ' + d : 'Kindly reply by ' + d;
@@ -560,29 +585,34 @@
   function dietChoice(){ const c = form.querySelector('input[name=diet]:checked'); return c ? c.value : ''; }
   function view(which){ form.hidden = which !== 'form'; doneBox.hidden = which !== 'done'; closedBox.hidden = which !== 'closed'; }
   function showDone(r, updated){
-    $('doneTitle').textContent = 'Thank you, ' + r.name.split(' ')[0] + '!';
-    $('doneText').textContent = (updated ? 'Your reply has been updated. ' : 'Your reply has been received. ') + (r.attending
+    $('doneTitle').textContent = r.name ? 'Thank you, ' + r.name.split(' ')[0] + '!' : 'Thank you!';
+    $('doneText').textContent = (r.preview ? 'Preview: this reply was not sent. ' : !r.name ? 'Your family\'s reply is saved. ' : updated ? 'Your reply has been updated. ' : 'Your reply has been received. ') + (r.attending
       ? 'We can\'t wait to celebrate with you on 10th December.'
       : 'We\'ll miss you, and we\'re grateful for your wishes.');
     const rows = [['Reply', r.attending ? 'Joyfully accepts' : 'Regretfully declines']];
-    if (r.attending) rows.push(['Guests', String(r.guests)], ['Food', r.dietary === 'veg' ? 'Veg' : 'Non-veg']);
-    rows.push(['Phone', r.phone]);
+    if (r.attending) rows.push(['Guests', String(r.guests)], ['Food', r.veg != null
+      ? [r.veg ? r.veg + ' veg' : '', r.guests - r.veg ? (r.guests - r.veg) + ' non-veg' : ''].filter(Boolean).join(', ')
+      : r.dietary === 'veg' ? 'Veg' : 'Non-veg']);
+    if (r.phone) rows.push(['Phone', r.phone]);
     const box = $('doneSummary'); box.textContent = '';
     rows.forEach(([k, v]) => { const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b');
       a.textContent = k; b.textContent = v; d.append(a, b); box.append(d); });
     $('rsvpEdit').hidden = !!rsvpInfo.closed;
+    if (FAMILY) $('rsvpDone').querySelector('.note').textContent = 'Plans changed? Anyone in your family can change the reply from this link.';
     view('done');
   }
   function fill(r){
     nameIn.value = r.name || ''; form.phone.value = r.phone || '';
     form.querySelectorAll('input[name=att]').forEach(i => i.checked = (i.value === 'yes') === r.attending);
     setGuests(r.guests || 1); form.querySelectorAll('input[name=diet]').forEach(i => i.checked = i.value === r.dietary); form.msg.value = r.message || '';
+    if (FAMILY) setVeg(r.veg != null && r.attending ? r.veg : null);
     syncAtt();
   }
   async function openRsvp(e){
     if (e) e.preventDefault();
-    await Promise.race([infoReady, new Promise(r => setTimeout(r, 800))]);
-    const saved = store.get();
+    await Promise.race([Promise.all([infoReady, familyReady]), new Promise(r => setTimeout(r, 1200))]);
+    const saved = FAMILY ? (FAMILY.reply ? { name: '', phone: '', attending: FAMILY.reply.attending, guests: FAMILY.reply.guest_count,
+      veg: FAMILY.reply.veg_count, message: FAMILY.reply.message } : null) : store.get();
     if (saved) { fill(saved); showDone(saved, false); } else view(rsvpInfo.closed ? 'closed' : 'form');
     showDialog(sheet, form.hidden ? '.x' : '#r-name');
   }
@@ -597,6 +627,29 @@
   $('rsvpEdit').addEventListener('click', () => { if (rsvpInfo.closed) return view('closed'); view('form'); nameIn.focus(); });
   setGuests(1);
 
+  function setVeg(n){
+    veg = n === null ? null : Math.max(0, Math.min(guests, n));
+    $('r-veg').textContent = veg === null ? '–' : veg;
+    form.querySelector('[data-veg="-1"]').disabled = veg === null || veg <= 0;
+    form.querySelector('[data-veg="1"]').disabled = veg !== null && veg >= guests;
+    $('vegHint').textContent = veg === null ? 'Tap + to set the number (0 if no one is veg).' : `${veg} veg, ${guests - veg} non-veg`;
+  }
+  form.querySelectorAll('[data-veg]').forEach(b => b.addEventListener('click', () => { setVeg(veg === null ? 0 : veg + Number(b.dataset.veg)); mark('f-veg', false); }));
+  form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { if (FAMILY && veg !== null) setVeg(veg); }));
+
+  function applyFamily(f){
+    FAMILY = f;
+    $('dear').textContent = 'Dear ' + f.family + ','; $('dear').hidden = false;
+    gate.setAttribute('aria-label', 'Invitation for ' + f.family + '. Open the invitation. Press Enter or Space.');
+    $('rsvpFor').textContent = 'Replying for ' + f.family; $('rsvpFor').hidden = false;
+    MAX_GUESTS = Math.min(20, f.max_guests || 10); setGuests(guests);
+    $('f-diet').hidden = true; $('f-veg').hidden = false; setVeg(null);
+    $('phoneHint').textContent = 'So we can reach you about the day. Outside India? Start with + and your country code. Anyone in your family can change this reply from this link.';
+  }
+  // The family's card (name, guest limit, their reply). An unknown or old link shows the general invitation.
+  const familyReady = CODE ? rpc('get_family_engagement_invitation', { p_code: CODE }).then(r => r.ok ? r.json() : null)
+    .then(f => { if (f && f.family) applyFamily(f); return FAMILY; }).catch(() => null) : Promise.resolve(null);
+
   const MESSAGES = {
     RSVP_CLOSED: 'RSVPs have closed. Please contact Sweekruti or Siddhanth directly.',
     BAD_PHONE: 'That phone number doesn\'t look right. Use 10 digits for India, or + and your country code.',
@@ -609,10 +662,12 @@
     if (form.website.value) return;                                         // bots fill this in; people never see it
     const name = nameIn.value.trim(), phone = form.phone.value.trim(), att = attending();
     const bad = [mark('f-name', name.length < 2), mark('f-phone', !phoneOk(phone)), mark('f-att', att === null),
-                 mark('f-diet', att === true && !dietChoice())];
+                 FAMILY ? mark('f-veg', att === true && veg === null) : mark('f-diet', att === true && !dietChoice())];
     if (bad.some(Boolean)) { const f = form.querySelector('.bad input'); if (f) f.focus(); return; }
-    const r = { name, phone, attending: att, guests: att ? guests : 0, dietary: att ? dietChoice() : 'none',
-                message: form.msg.value.trim() };
+    const r = { name, phone, attending: att, guests: att ? guests : 0, dietary: att && !FAMILY ? dietChoice() : 'none',
+                veg: FAMILY ? (att ? Math.min(veg ?? 0, guests) : 0) : null, message: form.msg.value.trim() };
+    if (PREVIEW) { showDone({ ...r, preview: true }, false); return; }
+    if (FAMILY) return sendFamily(r);
     sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
     try {
       const res = await rpc('submit_engagement_rsvp', { p_full_name: r.name, p_phone: r.phone, p_attending: r.attending, p_guest_count: r.guests,
@@ -631,6 +686,32 @@
     } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send reply'; }
   });
 
+
+  /* A family's reply goes to their family in the wedding app (one reply per family; anyone in it can change it). */
+  const FAMILY_MESSAGES = { busy: 'Too many attempts from this link. Please wait a while and try again.',
+    unavailable: 'This invitation link isn\'t working any more. Please ask the family who sent it for the current link.' };
+  async function sendFamily(r){
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+    try {
+      const res = await rpc('submit_family_engagement_reply', { p_code: CODE, p_attending: r.attending, p_guest_count: r.guests,
+        p_veg_count: r.attending ? r.veg : 0, p_message: r.message || '', p_name: r.name, p_phone: r.phone });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error('Your reply couldn\'t be sent. Please try again.');
+      if (data.status === 'invalid') {
+        if (data.field === 'phone') mark('f-phone', true);
+        if (data.field === 'fullName') mark('f-name', true);
+        if (data.field === 'vegCount') mark('f-veg', true);
+        throw new Error(data.field === 'guestCount' ? `Up to ${MAX_GUESTS} guests for your family.` : 'Please check the highlighted fields.');
+      }
+      if (data.status !== 'saved') throw new Error(FAMILY_MESSAGES[data.status] || 'Your reply couldn\'t be sent. Please try again.');
+      const updated = !!FAMILY.reply;
+      FAMILY.reply = { attending: r.attending, guest_count: r.guests, veg_count: r.veg, nonveg_count: r.guests - r.veg, message: r.message };
+      showDone(r, updated);
+      sheet.querySelector('.x').focus({ preventScroll: true });
+    } catch (err) {
+      errBox.textContent = err.message && !/fetch|network/i.test(err.message) ? err.message : 'You seem to be offline. Check your connection and try again.';
+    } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send reply'; }
+  }
 
   if (location.hash === '#rsvp') setTimeout(openRsvp, 300);
 

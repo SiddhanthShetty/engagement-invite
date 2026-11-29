@@ -1,10 +1,28 @@
 {
+  "rewrites": [
+    { "source": "/f/:code", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)\\.ics",
       "headers": [
         { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
         { "key": "Content-Disposition", "value": "inline; filename=\"sweekruti-siddhanth-engagement.ics\"" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://wedding-management-siddhanth-shetty.vercel.app https://wedding-management-git-main-siddhanth-shetty.vercel.app" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/f/:code",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     }
   ]

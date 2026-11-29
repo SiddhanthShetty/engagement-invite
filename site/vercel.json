@@ -1,0 +1,11 @@
+{
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.ics",
+      "headers": [
+        { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"sweekruti-siddhanth-engagement.ics\"" }
+      ]
+    }
+  ]
+}

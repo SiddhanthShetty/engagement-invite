@@ -6,7 +6,7 @@
 <title>Sweekruti &amp; Siddhanth · Engagement</title>
 <meta name="description" content="Join us for the engagement ceremony of Sweekruti &amp; Siddhanth on 10th December 2026 at The Brick House, Kharghar.">
 <meta property="og:title" content="Sweekruti &amp; Siddhanth · Engagement Ceremony">
-<meta property="og:description" content="Thursday, 10th December 2026 · 11:30 AM onwards · The Brick House, Kharghar">
+<meta property="og:description" content="Thursday, 10th December 2026 · 11:45 AM onwards · The Brick House, Kharghar">
 <meta property="og:image" content="https://sweekruti-siddhanth-engagement.vercel.app/assets/preview.jpg?v=3">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
@@ -44,6 +44,10 @@
   .card .paper{position:absolute;inset:0;background:url(assets/paper.jpg) center/cover;transform-origin:50% 40%}
   .card svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
   .card svg *{transform-box:fill-box}
+  /* On short, wide-ish phones (iPhone SE and similar) the corner art and the text column meet:
+     shrink the left-hand corners towards their own corner so the title and venue stay clear. */
+  .deco-tl{transform-origin:0 0}.deco-bl{transform-origin:0 100%}
+  @media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 7/10){ .deco-tl{transform:scale(.8)} .deco-bl{transform:scale(.86)} }
 
   /* everything waits for the gate to open */
   .a{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
@@ -79,6 +83,8 @@
 .t16{animation-delay:5.05s}
   .cardbtn{cursor:pointer;outline:none}.cardbtn:hover rect:first-child{filter:brightness(1.06) drop-shadow(0 3px 5px rgba(90,55,15,.3))}
   .cardbtn:focus-visible rect:first-child{stroke:#4b1519;stroke-width:3}
+  .callink{cursor:pointer;outline:none}.callink:hover text{fill:#6b4515}
+  .callink:focus-visible rect{stroke:#4b1519;stroke-width:2}
 
   .swing1{transform-origin:50% 0;animation:swing 3.6s ease-in-out 2s infinite alternate}
   .swing2{transform-origin:50% 0;animation:swing 4.4s ease-in-out 2.4s infinite alternate-reverse}
@@ -125,8 +131,6 @@
   .gate:focus{outline:none}
   .gate:focus-visible .seal .ring::after{content:"";position:absolute;inset:-9px;border-radius:50%;
      border:2px solid rgba(243,220,162,.95);box-shadow:0 0 0 5px rgba(201,161,79,.25)}
-  .t-mouse{display:none}
-  @media (hover:hover) and (pointer:fine){.t-touch{display:none}.t-mouse{display:inline}}
   .seal p{margin-top:20px;font:600 13px 'Source Sans 3';letter-spacing:3px;text-transform:uppercase;color:#c9a14f}
   .seal .tap{margin-top:16px;font:600 12px 'Source Sans 3';letter-spacing:2px;color:#d9b97a}
 
@@ -241,7 +245,7 @@
   <div class="seal">
     <span class="ring"><picture><source srcset="assets/seal-gold.webp" type="image/webp"><img src="assets/seal-gold.png" width="640" height="640" alt="Gold wax seal with the SS monogram" decoding="async" fetchpriority="high"></picture><span class="shine" aria-hidden="true"></span></span>
     <p>You're invited</p>
-    <div class="tap" aria-hidden="true"><span class="t-touch">TAP</span><span class="t-mouse">CLICK</span> TO OPEN</div>
+    <div class="tap" aria-hidden="true">TAP TO OPEN</div>
   </div>
 </div>
 
@@ -249,7 +253,7 @@
   <!-- ======= Animated card ======= -->
   <div class="card" id="card">
     <div class="paper bg" aria-hidden="true"></div>
-    <svg viewBox="0 0 736 1308" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
+    <svg class="deco deco-tl" viewBox="0 0 736 1308" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
       <!-- banana leaf + bananas, top left -->
       <g class="a in-leaf"><image class="sway-leaf loop" href="assets/banana-leaf.png" x="0" y="67" width="326" height="350"/></g>
       <g class="a in-banana"><image class="sway-banana loop" href="assets/bananas.png" x="0" y="415" width="164" height="239"/></g>
@@ -259,7 +263,7 @@
       <g class="a in-lamp1"><image class="swing1 loop" href="assets/lamp-left.png" x="480" y="0" width="100" height="229"/></g>
       <g class="a in-lamp2"><image class="swing2 loop" href="assets/lamp-right.png" x="615" y="0" width="100" height="338"/></g>
     </svg>
-    <svg viewBox="0 0 736 1308" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+    <svg class="deco deco-bl" viewBox="0 0 736 1308" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
       <!-- Ganesha lamp, bottom left -->
       <defs>
         <linearGradient id="goldName" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="560" y2="0">
@@ -286,7 +290,7 @@
         <image href="assets/bird-lamp.png" x="612" y="1052" width="114" height="256"/>
       </g>
     </svg>
-    <svg viewBox="0 0 736 1308" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Engagement ceremony. With the blessings of our families, we warmly invite you to join us in celebrating the engagement of Sweekruti and Siddhanth, on Thursday, 10th December 2026, 11:30 AM onwards, at The Brick House, Sector 6, Kharghar, Panvel, Maharashtra 410210.">
+    <svg viewBox="0 0 736 1308" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Engagement ceremony. With the blessings of our families, we warmly invite you to join us in celebrating the engagement of Sweekruti and Siddhanth, on Thursday, 10th December 2026, 11:45 AM onwards, at The Brick House, Sector 6, Kharghar, Panvel, Maharashtra 410210.">
       <g transform="translate(-13 0)">  <!-- centre the column on the card (design centre 381 → 368) -->
       <!-- SS monogram: the all-gold wax seal, at its own proportions (0.963 : 1) -->
       <image class="a t t0" href="assets/monogram.webp" x="339.5" y="184" width="83" height="86" preserveAspectRatio="xMidYMid meet"/>
@@ -314,32 +318,40 @@
           <text class="a t t8" x="381" y="720" font-size="21" font-weight="500" fill="#48551d">on</text>
           <text class="a t t8" x="381" y="750" font-size="18.5" font-weight="700" letter-spacing="5" fill="#48551d">THURSDAY</text>
           <text class="a t t9" x="381" y="786" font-size="32" font-weight="700" letter-spacing="1" fill="#3c4a19">10<tspan font-size="18" dy="-12">th</tspan><tspan dy="12"> DECEMBER 2026</tspan></text>
-          <text class="a t t10" x="381" y="817" font-size="21.5" font-weight="600" letter-spacing="1" fill="#48551d">11:30 AM ONWARDS</text>
+          <text class="a t t10" x="381" y="817" font-size="21.5" font-weight="600" letter-spacing="1" fill="#48551d">11:45 AM ONWARDS</text>
         </g>
 
+        <!-- add to calendar: downloads an .ics event (10 Dec 2026, 11:45 AM IST, venue, maps link) -->
+        <a class="a t t10 callink" id="calLink" href="assets/sweekruti-siddhanth-engagement.ics" aria-label="Add the engagement to your calendar">
+          <rect x="283" y="827" width="196" height="32" rx="16" fill="transparent"/>
+          <g transform="translate(288 832)" fill="none" stroke="#8a5d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="18" height="17" rx="2.5"/><path d="M1 8.5h18M6 1v4M14 1v4M10 11.5v6M7 14.5h6"/>
+          </g>
+          <text x="315" y="849" text-anchor="start" font-family="Source Sans 3" font-size="16.5" font-weight="700" letter-spacing="1.5" fill="#8a5d22" text-decoration="underline">ADD TO CALENDAR</text>
+        </a>
         <g font-family="Source Sans 3" fill="#48551d">
-          <text class="a t t11" x="381" y="883" font-size="22.5" font-weight="500">Venue:</text>
-          <text class="a t t12" x="381" y="912" font-size="22.5" font-weight="600">THE BRICK HOUSE</text>
-          <text class="a t t13" x="381" y="936" font-size="19" font-weight="500">Sector 6, Kharghar, Panvel, Maharashtra 410210</text>
+          <text class="a t t11" x="381" y="895" font-size="22.5" font-weight="500">Venue:</text>
+          <text class="a t t12" x="381" y="924" font-size="22.5" font-weight="600">THE BRICK HOUSE</text>
+          <text class="a t t13" x="381" y="948" font-size="19" font-weight="500">Sector 6, Kharghar, Panvel, Maharashtra 410210</text>
         </g>
       </g>
 
       <!-- RSVP (opens the reply form) and Maps buttons -->
       <defs><linearGradient id="btnGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a04f"/><stop offset="1" stop-color="#9c6e28"/></linearGradient></defs>
       <a class="a t t15 cardbtn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Brick+House+and+Banquets%2C+Kharghar&amp;query_place_id=ChIJDZruagDD5zsRaG2y0CKxrbY" target="_blank" rel="noopener" aria-label="Get directions to The Brick House in Google Maps (opens in a new tab)">
-        <rect x="221" y="966" width="320" height="66" rx="33" fill="url(#btnGold)" stroke="#8a5d22" stroke-width="1.5" style="filter:drop-shadow(0 3px 5px rgba(90,55,15,.3))"/>
-        <rect x="226" y="971" width="310" height="56" rx="28" fill="none" stroke="#f3dca2" stroke-opacity=".55" stroke-width="1"/>
-        <g transform="translate(271 984)" fill="none" stroke="#fff8ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="221" y="978" width="320" height="66" rx="33" fill="url(#btnGold)" stroke="#8a5d22" stroke-width="1.5" style="filter:drop-shadow(0 3px 5px rgba(90,55,15,.3))"/>
+        <rect x="226" y="983" width="310" height="56" rx="28" fill="none" stroke="#f3dca2" stroke-opacity=".55" stroke-width="1"/>
+        <g transform="translate(271 996)" fill="none" stroke="#fff8ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 30s11-9.5 11-18.5a11 11 0 1 0-22 0C3 20.5 14 30 14 30z"/><circle cx="14" cy="11.5" r="4"/>
         </g>
-        <text x="407" y="1007" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="24" letter-spacing="1" fill="#fff8ea">OPEN IN MAPS</text>
+        <text x="407" y="1019" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="24" letter-spacing="1" fill="#fff8ea">OPEN IN MAPS</text>
       </a>
       <a class="a t t16 cardbtn" id="rsvpOpen" href="#rsvp" role="button" aria-label="RSVP: reply to the invitation">
-        <rect x="241" y="1048" width="280" height="54" rx="27" fill="#fbf7ef" fill-opacity=".85" stroke="#b4853a" stroke-width="1.6"/>
-        <g transform="translate(319 1061)" fill="none" stroke="#8a5d22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="241" y="1060" width="280" height="54" rx="27" fill="#fbf7ef" fill-opacity=".85" stroke="#b4853a" stroke-width="1.6"/>
+        <g transform="translate(319 1073)" fill="none" stroke="#8a5d22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <rect x="1.5" y="4" width="25" height="19" rx="2.5"/><path d="M2.5 6l11.5 8.5L25.5 6"/>
         </g>
-        <text x="417" y="1083" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="20" letter-spacing="1.5" fill="#4b1519">RSVP</text>
+        <text x="417" y="1095" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="20" letter-spacing="1.5" fill="#4b1519">RSVP</text>
       </a>
       </g>
     </svg>
@@ -417,7 +429,7 @@
 
   /* ---- the event: one place for the details the page uses ---- */
   const EVENT = {
-    start: '2026-12-10T11:30:00+05:30',          // India time
+    start: '2026-12-10T11:45:00+05:30',          // India time
     timeZone: 'Asia/Kolkata'
   };
 

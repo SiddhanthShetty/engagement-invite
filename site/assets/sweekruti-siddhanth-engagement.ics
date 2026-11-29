@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sweekruti & Siddhanth//Engagement Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:engagement-20261210@sweekruti-siddhanth-engagement.vercel.app
+DTSTAMP:20261129T000000Z
+DTSTART:20261210T061500Z
+DTEND:20261210T091500Z
+SUMMARY:Engagement Ceremony · Sweekruti & Siddhanth
+LOCATION:The Brick House\, Sector 6\, Kharghar\, Panvel\, Maharashtra 4102
+ 10
+DESCRIPTION:With the blessings of our families\, we warmly invite you to j
+ oin us in celebrating the engagement of Sweekruti & Siddhanth.\n\nThursday
+ \, 10th December 2026\, 11:45 AM onwards\n\nDirections: https://www.google
+ .com/maps/search/?api=1&query=The+Brick+House%2C+Kharghar&query_place_id=
+ ChIJDZruagDD5zsRaG2y0CKxrbY\nInvitation: https://sweekruti-siddhanth-engag
+ ement.vercel.app/
+URL:https://sweekruti-siddhanth-engagement.vercel.app/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: Sweekruti & Siddhanth's engagement
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

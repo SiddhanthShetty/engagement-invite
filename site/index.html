@@ -346,8 +346,8 @@
         </g>
       </g>
 
-      <g transform="translate(0 18)">  <!-- the Maps and RSVP buttons move down to make room for the four-line text -->
-      <!-- RSVP (opens the reply form) and Maps buttons -->
+      <g transform="translate(0 18)">  <!-- the Maps button moves down to make room for the four-line text -->
+      <!-- Maps button (no RSVP button: replies aren't collected for the engagement) -->
       <defs><linearGradient id="btnGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a04f"/><stop offset="1" stop-color="#9c6e28"/></linearGradient></defs>
       <a class="a t t15 cardbtn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Brick+House+and+Banquets%2C+Kharghar&amp;query_place_id=ChIJDZruagDD5zsRaG2y0CKxrbY" target="_blank" rel="noopener" aria-label="Get directions to The Brick House in Google Maps (opens in a new tab)">
         <rect x="221" y="978" width="320" height="66" rx="33" fill="url(#btnGold)" stroke="#8a5d22" stroke-width="1.5" style="filter:drop-shadow(0 3px 5px rgba(90,55,15,.3))"/>
@@ -356,13 +356,6 @@
           <path d="M14 30s11-9.5 11-18.5a11 11 0 1 0-22 0C3 20.5 14 30 14 30z"/><circle cx="14" cy="11.5" r="4"/>
         </g>
         <text x="407" y="1019" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="24" letter-spacing="1" fill="#fff8ea">OPEN IN MAPS</text>
-      </a>
-      <a class="a t t16 cardbtn" id="rsvpOpen" href="#rsvp" role="button" aria-label="RSVP: reply to the invitation">
-        <rect x="241" y="1060" width="280" height="54" rx="27" fill="#fbf7ef" fill-opacity=".85" stroke="#b4853a" stroke-width="1.6"/>
-        <g transform="translate(319 1073)" fill="none" stroke="#8a5d22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="1.5" y="4" width="25" height="19" rx="2.5"/><path d="M2.5 6l11.5 8.5L25.5 6"/>
-        </g>
-        <text x="417" y="1095" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="20" letter-spacing="1.5" fill="#4b1519">RSVP</text>
       </a>
       </g>
       </g>
@@ -623,7 +616,6 @@
   }
   function mark(id, bad){ $(id).classList.toggle('bad', bad); return bad; }
 
-  asButton($('rsvpOpen'), openRsvp);
   form.querySelectorAll('input[name=att]').forEach(i => i.addEventListener('change', () => { syncAtt(); mark('f-att', false); }));
   form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => setGuests(guests + Number(b.dataset.step))));
   form.querySelectorAll('input[name=diet]').forEach(i => i.addEventListener('change', () => mark('f-diet', false)));
@@ -718,7 +710,6 @@
     } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send reply'; }
   }
 
-  if (location.hash === '#rsvp') setTimeout(openRsvp, 300);
 
   /* ---- falling petals ---- */
   function startPetals(){

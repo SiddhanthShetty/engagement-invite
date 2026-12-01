@@ -1,6 +1,10 @@
 {
   "rewrites": [
-    { "source": "/f/:code", "destination": "/index.html" }
+    { "source": "/(swee|Swee|SWEE)", "destination": "/swee.html" },
+    { "source": "/(swee|Swee|SWEE)/", "destination": "/swee.html" },
+    { "source": "/(sid|Sid|SID)", "destination": "/sid.html" },
+    { "source": "/(sid|Sid|SID)/", "destination": "/sid.html" },
+    { "source": "/f/:code", "destination": "/swee.html" }
   ],
   "headers": [
     {
@@ -13,7 +17,7 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://wedding-management-siddhanth-shetty.vercel.app https://wedding-management-git-main-siddhanth-shetty.vercel.app" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://swee-sid-wedding.vercel.app https://wedding-management-siddhanth-shetty.vercel.app https://wedding-management-git-main-siddhanth-shetty.vercel.app" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     },
@@ -22,6 +26,20 @@
       "headers": [
         { "key": "Referrer-Policy", "value": "no-referrer" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(swee|Swee|SWEE|sid|Sid|SID|swee.html|sid.html)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     }
